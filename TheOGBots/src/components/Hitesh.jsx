@@ -71,8 +71,8 @@ function Hitesh() {
 
   return (
     <>
-      <div className=" h-190 bg-linear-to-r from-cyan-600 to-blue-300 flex ">
-        <div className="h-150 w-130 mx-auto mt-20 border-2 border-white border-solid rounded-lg bg-blue-200 flex flex-wrap ">
+      <div className="  bg-linear-to-r from-cyan-600 to-blue-300 flex ">
+        <div className=" h-150  sm:w-120 mx-auto  mt-20 border-2 border-white border-solid rounded-lg bg-blue-200 flex flex-wrap ">
           <div className="chatbot-header w-full h-14  border border-gray rounded-lg bg-blue-300 flex ">
             <img
               src={image}
@@ -98,7 +98,7 @@ function Hitesh() {
           </div>
           <form onSubmit={handleSubmit}>
             <input
-              className=" h-12 w-129 border rounded-lg border-gray bg-white self-end p-5 mt-2"
+              className=" w-120 h-12  border rounded-lg border-gray bg-white self-end p-5 mt-2"
               placeholder="what do you want to ask    ->"
               value={userInput}
               onChange={handleInput}

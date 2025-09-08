@@ -1,14 +1,13 @@
 import { useState, CSSProperties } from "react";
-import { ClipLoader } from "react-spinners";
+import { BeatLoader } from "react-spinners";
 
 function Loader({loading}) {
   return (
-    <div>
-      <ClipLoader
-        color={color}
+    <div className="ml-3 ">
+      <BeatLoader
+        color={"#3b82f6"}
         loading={loading}
-        cssOverride={override}
-        size={150}
+        size={10}
         aria-label="Loading Spinner"
         data-testid="loader"
       />

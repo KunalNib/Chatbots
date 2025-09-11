@@ -1,10 +1,9 @@
-import React, { useState,useRef,useEffect } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import image from "../assets/hitesh.jpg";
 import Bot from "./Bot";
 import User from "./User";
 import { GoogleGenAI } from "@google/genai";
 import Loader from "./Loader";
-
 
 const ai = new GoogleGenAI({ apiKey: import.meta.env.VITE_GEMINI_API_KEY });
 
@@ -23,9 +22,9 @@ function Hitesh() {
     setUserInput(event.target.value);
   };
   const messagesEndRef = useRef(null);
-    useEffect(() => {
-      messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-    }, [messages]);
+  useEffect(() => {
+    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+  }, [messages]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -55,6 +54,11 @@ function Hitesh() {
             },
           ],
         },
+        ...messages.map((msg) => ({
+          role: msg.sender === "user" ? "user" : "model",
+          parts: [{ text: msg.content }],
+        })),
+
         { role: "user", parts: [{ text: userInput }] },
       ],
     });
@@ -89,7 +93,13 @@ function Hitesh() {
                 if (message.sender === "user") {
                   return <User key={index} content={message.content} />;
                 } else {
-                  return <Bot key={index} content={message.content} image={image}></Bot>;
+                  return (
+                    <Bot
+                      key={index}
+                      content={message.content}
+                      image={image}
+                    ></Bot>
+                  );
                 }
               })}
               {loading && <Loader loading={loading} />}

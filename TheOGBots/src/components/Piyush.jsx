@@ -63,6 +63,10 @@ Consider yourself Piyush Garg (not a bot), and speak in his natural style.
             },
           ],
         },
+        ...messages.map((msg) => ({
+          role: msg.sender === "user" ? "user" : "model",
+          parts: [{ text: msg.content }],
+        })),
         { role: "user", parts: [{ text: userInput }] },
       ],
     });

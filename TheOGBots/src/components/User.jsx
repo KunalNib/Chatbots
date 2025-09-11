@@ -2,7 +2,7 @@ import React from "react";
 import userImg from "../assets/User.png"
 function User({content}) {
   return (
-    <div className="w-120 flex m-3 justify-end">
+    <div className="w-110 flex m-3 justify-end">
       <p className="mt-1 ml-3 bg-white p-2 border border-blue-400 rounded-lg ">
         {content}
       </p>
